@@ -826,6 +826,7 @@ async function init(): Promise<void> {
       case 'save':         saveTab(); break;
       case 'save-as':      saveTabAs(); break;
       case 'export-html':  exportHTML(); break;
+      case 'show-in-folder': { const t = getActive(); if (t?.filePath) window.api.showInFolder(t.filePath); } break;
       case 'close-tab':    { const t = getActive(); if (t) closeTab(S.activeIdx); } break;
       case 'find':         F.open ? closeFind() : openFind(); break;
       case 'toggle-toc':   toggleTOC(); break;

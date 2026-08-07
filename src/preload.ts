@@ -13,6 +13,7 @@ type ExposedAPI = {
   getRecent:    ()                              => Promise<string[]>;
   openExternal: (u: string)                    => Promise<void>;
   openPath:     (p: string)                    => Promise<void>;
+  showInFolder: (p: string)                    => Promise<void>;
 
   onFileChanged: (cb: (data: { filePath: string; content: string }) => void) => void;
   onMenu:        (cb: (action: string, ...args: unknown[]) => void)           => void;
@@ -31,6 +32,7 @@ const api: ExposedAPI = {
   getRecent:    ()        => ipcRenderer.invoke('get-recent'),
   openExternal: (u)       => ipcRenderer.invoke('open-external', u),
   openPath:     (p)       => ipcRenderer.invoke('open-path', p),
+  showInFolder: (p)       => ipcRenderer.invoke('show-in-folder', p),
 
   onFileChanged: (cb) => ipcRenderer.on('file-changed', (_: IpcRendererEvent, d: { filePath: string; content: string }) => cb(d)),
   onMenu:        (cb) => ipcRenderer.on('menu', (_: IpcRendererEvent, ...a: unknown[]) => cb(a[0] as string, ...a.slice(1))),

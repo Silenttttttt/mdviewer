@@ -145,6 +145,8 @@ ipcMain.handle('get-recent',    ()                   => getRecent());
 ipcMain.handle('open-external', (_: any, u: string)  => shell.openExternal(u));
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ipcMain.handle('open-path',     (_: any, p: string)  => shell.openPath(p));
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ipcMain.handle('show-in-folder', (_: any, p: string) => shell.showItemInFolder(p));
 
 // Native file drag-out (lets user drag a tab into Thunar, file pickers, etc.)
 ipcMain.on('start-drag', async (event, filePath: string) => {
@@ -168,6 +170,8 @@ function buildMenu(): void {
       { label: 'Save',            accelerator: 'CmdOrCtrl+S',       click: () => s('save') },
       { label: 'Save As...',      accelerator: 'CmdOrCtrl+Shift+S', click: () => s('save-as') },
       { label: 'Export as HTML',  accelerator: 'CmdOrCtrl+Shift+E', click: () => s('export-html') },
+      { type: 'separator' },
+      { label: 'Show in Folder',                                   click: () => s('show-in-folder') },
       { type: 'separator' },
       { label: 'Close Tab',       accelerator: 'CmdOrCtrl+W',       click: () => s('close-tab') },
       { type: 'separator' },

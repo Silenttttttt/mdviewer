@@ -58,6 +58,7 @@ interface MDViewerAPI {
   getRecent: () => Promise<string[]>;
   openExternal: (url: string) => Promise<void>;
   openPath: (p: string) => Promise<void>;
+  showInFolder: (p: string) => Promise<void>;
 
   onFileChanged: (cb: (data: { filePath: string; content: string }) => void) => void;
   onMenu:        (cb: (action: string, ...args: unknown[]) => void) => void;
